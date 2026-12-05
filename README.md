@@ -1,2 +1,1 @@
-# malbit-korean-learning
-A multilingual, game-based platform for learning Korean through fun quizzes and daily challenges.
+Question content currently lives in js/questions.js. This folder is reserved for future language-specific JSON question banks.
