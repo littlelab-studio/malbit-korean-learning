@@ -35,3 +35,8 @@
   margin-right: auto;
   text-wrap: balance;
 }
+.hero h1,
+.hero p {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
