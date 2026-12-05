@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3157a4">
+  <meta name="description" content="MALBIT Korean Learning - Learn Korean through fun quizzes and daily challenges.">
+  <title>MALBIT Korean Learning | 말빛</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MALBIT home">
+      <span class="brand-mark">말</span>
+      <span class="brand-copy"><strong>MALBIT</strong><small>Korean Learning</small></span>
+    </a>
+    <label class="language-picker">
+      <span class="sr-only">Language</span>
+      <select id="languageSelect" aria-label="Select language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">하루 5분, 즐겁게 배우는 우리말</div>
+      <h1 id="heroTitle">하나씩 배우는 즐거운 한국어</h1>
+      <p id="heroSubtitle">게임처럼 재미있게, 매일 조금씩 한국어 실력을 키워보세요.</p>
+      <div class="hero-pills">
+        <span>🎮 <span id="pillGame">게임형 학습</span></span>
+        <span>⏱️ <span id="pillTime">하루 5분</span></span>
+        <span>🌏 <span id="pillGlobal">5개 언어 지원</span></span>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <div>
+        <p class="section-kicker" id="chooseKicker">START LEARNING</p>
+        <h2 id="chooseTitle">어떤 한국어를 배우고 싶나요?</h2>
+        <p id="chooseDesc">학습 목적에 맞는 과정을 선택하세요.</p>
+      </div>
+    </section>
+
+    <section class="tracks" aria-label="Learning tracks">
+      <article class="track-card native-card">
+        <div class="track-heading-row">
+          <div class="track-icon">✍️</div>
+          <h3 id="nativeTitle">우리말 실력 키우기</h3>
+        </div>
+        <div class="track-tag" id="nativeTag">한국인 학습자</div>
+        <p id="nativeDesc">맞춤법부터 띄어쓰기, 어휘와 문장 표현까지.</p>
+        <ul id="nativeList">
+          <li>헷갈리는 맞춤법</li>
+          <li>띄어쓰기</li>
+          <li>어휘와 문장 표현</li>
+        </ul>
+        <button class="primary-button" data-track="native" id="nativeButton">우리말 챌린지 시작</button>
+      </article>
+
+      <article class="track-card learner-card">
+        <div class="track-heading-row">
+          <div class="track-icon">🌏</div>
+          <h3 id="foreignTitle">한국어 배우기</h3>
+        </div>
+        <div class="track-tag" id="foreignTag">한국어를 배우는 외국인</div>
+        <p id="foreignDesc">한글, 단어, 문법, 일상 회화를 쉽고 재미있게.</p>
+        <ul id="foreignList">
+          <li>한글과 발음</li>
+          <li>기초 단어</li>
+          <li>문법과 일상 회화</li>
+        </ul>
+        <button class="primary-button" data-track="learner" id="foreignButton">한국어 학습 시작</button>
+      </article>
+    </section>
+
+    <section class="daily-panel">
+      <div class="daily-icon">🌱</div>
+      <div class="daily-copy">
+        <p class="section-kicker" id="dailyKicker">DAILY ROUTINE</p>
+        <h2 id="dailyTitle">오늘도 한 걸음</h2>
+        <p id="dailyDesc">짧은 퀴즈 하나가 한국어 실력을 자라게 해요.</p>
+      </div>
+      <div class="streak">
+        <strong id="xpValue">0 XP</strong>
+        <span id="xpLabel">나의 학습 점수</span>
+      </div>
+    </section>
+
+    <section class="quiz-section hidden" id="quizSection">
+      <div class="quiz-header">
+        <button class="back-button" id="backButton">← <span id="backText">처음으로</span></button>
+        <span class="quiz-progress" id="quizProgress">1 / 5</span>
+      </div>
+      <div class="quiz-meta" id="quizMeta">오늘의 퀴즈</div>
+      <h2 id="questionText">문제가 여기에 표시됩니다.</h2>
+      <div class="answer-list" id="answerList"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <button class="primary-button next-button hidden" id="nextButton">다음 문제</button>
+      <div class="result hidden" id="resultPanel">
+        <div class="result-emoji">🎉</div>
+        <h2 id="resultTitle">잘했어요!</h2>
+        <p id="resultText"></p>
+        <button class="primary-button" id="restartButton">다시 도전하기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>MALBIT</strong> · Learn Korean, One Word at a Time.
+    <p id="footerText">말빛은 매일 조금씩 배우는 즐거움을 만듭니다.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
