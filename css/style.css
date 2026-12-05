@@ -575,3 +575,65 @@ footer p{
     font-size:19px;
   }
 }
+
+/* MALBIT 학습 카드 상단 정렬 수정 */
+@media (max-width: 760px) {
+  .track-card {
+    display: block;
+  }
+
+  .track-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .track-heading-row .track-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .track-heading-row .track-tag {
+    margin: 0;
+    max-width: 100%;
+    width: fit-content;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: auto;
+  }
+
+  .track-card h3 {
+    margin: 4px 0 8px;
+    font-size: 20px;
+    line-height: 1.35;
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .track-card p {
+    margin: 8px 0;
+    line-height: 1.5;
+    grid-column: auto;
+  }
+
+  .track-card ul {
+    margin: 8px 0 14px;
+    padding-left: 20px;
+    line-height: 1.6;
+    grid-column: auto;
+  }
+
+  .track-card .primary-button {
+    grid-column: auto;
+    width: 100%;
+  }
+}
