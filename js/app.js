@@ -1,0 +1,97 @@
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let language = localStorage.getItem("malbit-language") || "ko";
+  let track = "learner", questions = [], index = 0, score = 0, answered = false;
+  let xp = Number(localStorage.getItem("malbit-xp") || 0);
+
+  const textIds = ["eyebrow","heroTitle","heroSubtitle","pillGame","pillTime","pillGlobal","chooseKicker","chooseTitle","chooseDesc","nativeTag","nativeTitle","nativeDesc","nativeButton","foreignTag","foreignTitle","foreignDesc","foreignButton","dailyKicker","dailyTitle","dailyDesc","xpLabel","backText","footerText"];
+  function setText(id, value){ const el=$(id); if(el && value) el.textContent=value; }
+  function applyLanguage(){
+    const t = window.MALBIT_I18N[language] || window.MALBIT_I18N.en;
+    document.documentElement.lang = language;
+    textIds.forEach(id => setText(id,t[id]));
+    ["nativeList","foreignList"].forEach((id,i)=>{
+      const values = i===0 ? t.nativeList : t.foreignList;
+      const ul=$(id); ul.innerHTML="";
+      values.forEach(v=>{const li=document.createElement("li");li.textContent=v;ul.appendChild(li);});
+    });
+    $("languageSelect").value=language;
+    $("xpValue").textContent = `${xp} XP`;
+    $("nextButton").textContent=t.next;
+    $("restartButton").textContent=t.restart;
+    $("resultTitle").textContent=t.resultTitle;
+  }
+  function showTrack(selected){
+    track=selected; questions=window.MALBIT_QUESTIONS[track]; index=0; score=0; answered=false;
+    $("quizSection").classList.remove("hidden");
+    document.querySelector(".tracks").classList.add("hidden");
+    document.querySelector(".welcome").classList.add("hidden");
+    document.querySelector(".daily-panel").classList.add("hidden");
+    $("resultPanel").classList.add("hidden");
+    $("questionText").classList.remove("hidden");
+    $("answerList").classList.remove("hidden");
+    $("feedback").classList.remove("hidden");
+    $("nextButton").classList.add("hidden");
+    renderQuestion();
+    window.scrollTo({top:$("quizSection").offsetTop-12,behavior:"smooth"});
+  }
+  function renderQuestion(){
+    const t=window.MALBIT_I18N[language]||window.MALBIT_I18N.en;
+    const item=questions[index];
+    $("quizMeta").textContent=track==="native"?t.nativeQuiz:t.learnerQuiz;
+    $("quizProgress").textContent=`${index+1} / ${questions.length}`;
+    $("questionText").textContent=item.q;
+    $("answerList").innerHTML="";
+    $("feedback").textContent=t.chooseAnswer;
+    $("nextButton").classList.add("hidden");
+    answered=false;
+    item.a.forEach((answer,i)=>{
+      const button=document.createElement("button");
+      button.className="answer-option";button.textContent=`${i+1}. ${answer}`;
+      button.addEventListener("click",()=>chooseAnswer(i));
+      $("answerList").appendChild(button);
+    });
+  }
+  function chooseAnswer(choice){
+    if(answered)return; answered=true;
+    const t=window.MALBIT_I18N[language]||window.MALBIT_I18N.en;
+    const item=questions[index], correct=choice===item.correct;
+    if(correct){score++;xp+=10;localStorage.setItem("malbit-xp",String(xp));localStorage.setItem("malbit-last-score",String(score));}
+    [...$("answerList").children].forEach((b,i)=>{
+      b.disabled=true;
+      if(i===item.correct)b.classList.add("correct");
+      else if(i===choice)b.classList.add("wrong");
+    });
+    $("xpValue").textContent=`${xp} XP`;
+    $("feedback").textContent=(correct?t.correct:t.wrong)+" "+t.explain+item.why;
+    $("nextButton").classList.remove("hidden");
+    $("nextButton").textContent=index===questions.length-1?t.resultTitle:t.next;
+  }
+  function nextQuestion(){
+    if(!answered)return;
+    if(index<questions.length-1){index++;renderQuestion();}
+    else showResult();
+  }
+  function showResult(){
+    const t=window.MALBIT_I18N[language]||window.MALBIT_I18N.en;
+    $("questionText").classList.add("hidden");$("answerList").classList.add("hidden");
+    $("feedback").classList.add("hidden");$("nextButton").classList.add("hidden");
+    $("resultPanel").classList.remove("hidden");
+    $("resultText").textContent=t.resultText.replace("{score}",score).replace("{total}",questions.length);
+  }
+  function goHome(){
+    $("quizSection").classList.add("hidden");
+    document.querySelector(".tracks").classList.remove("hidden");
+    document.querySelector(".welcome").classList.remove("hidden");
+    document.querySelector(".daily-panel").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  $("languageSelect").addEventListener("change",e=>{
+    language=e.target.value;localStorage.setItem("malbit-language",language);applyLanguage();
+  });
+  document.querySelectorAll("[data-track]").forEach(button=>button.addEventListener("click",()=>showTrack(button.dataset.track)));
+  $("nextButton").addEventListener("click",nextQuestion);
+  $("backButton").addEventListener("click",goHome);
+  $("restartButton").addEventListener("click",()=>showTrack(track));
+  applyLanguage();
+})();
