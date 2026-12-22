@@ -42,12 +42,13 @@
     const item=questions[index];
     $("quizMeta").textContent=track==="native"?t.nativeQuiz:t.learnerQuiz;
     $("quizProgress").textContent=`${index+1} / ${questions.length}`;
-    $("questionText").textContent=item.q;
+    $("questionText").textContent=(track==="learner" && item.qByLang && item.qByLang[language]) || item.q;
     $("answerList").innerHTML="";
     $("feedback").textContent=t.chooseAnswer;
     $("nextButton").classList.add("hidden");
     answered=false;
-    item.a.forEach((answer,i)=>{
+    const answers=(track==="learner" && item.aByLang && item.aByLang[language]) || item.a;
+    answers.forEach((answer,i)=>{
       const button=document.createElement("button");
       button.className="answer-option";button.textContent=`${i+1}. ${answer}`;
       button.addEventListener("click",()=>chooseAnswer(i));
@@ -65,7 +66,8 @@
       else if(i===choice)b.classList.add("wrong");
     });
     $("xpValue").textContent=`${xp} XP`;
-    $("feedback").textContent=(correct?t.correct:t.wrong)+" "+t.explain+item.why;
+    const explanation=(track==="learner" && item.whyByLang && item.whyByLang[language]) || item.why;
+    $("feedback").textContent=(correct?t.correct:t.wrong)+" "+t.explain+explanation;
     $("nextButton").classList.remove("hidden");
     $("nextButton").textContent=index===questions.length-1?t.resultTitle:t.next;
   }
