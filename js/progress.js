@@ -89,8 +89,8 @@
       button.classList.toggle("progress-done", completed);
     });
 
-    const hasAny = progress.native.length || progress.learner.length;
-    document.getElementById("progressMessage").textContent = hasAny ? t.today : t.empty;
+    const completedToday = progress.native.includes(date) || progress.learner.includes(date);
+    document.getElementById("progressMessage").textContent = completedToday ? t.today : t.empty;
   }
 
   ["native", "learner"].forEach(track => {
