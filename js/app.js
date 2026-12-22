@@ -20,6 +20,7 @@
     $("nextButton").textContent=t.next;
     $("restartButton").textContent=t.restart;
     $("resultTitle").textContent=t.resultTitle;
+    if (window.MALBIT_PROGRESS_RENDER) window.MALBIT_PROGRESS_RENDER();
   }
   function showTrack(selected){
     track=selected; questions=window.MALBIT_QUESTIONS[track]; index=0; score=0; answered=false;
@@ -27,6 +28,7 @@
     document.querySelector(".tracks").classList.add("hidden");
     document.querySelector(".welcome").classList.add("hidden");
     document.querySelector(".daily-panel").classList.add("hidden");
+    $("progressPanel").classList.add("hidden");
     $("resultPanel").classList.add("hidden");
     $("questionText").classList.remove("hidden");
     $("answerList").classList.remove("hidden");
@@ -84,6 +86,7 @@
     document.querySelector(".tracks").classList.remove("hidden");
     document.querySelector(".welcome").classList.remove("hidden");
     document.querySelector(".daily-panel").classList.remove("hidden");
+    $("progressPanel").classList.remove("hidden");
     window.scrollTo({top:0,behavior:"smooth"});
   }
   $("languageSelect").addEventListener("change",e=>{
