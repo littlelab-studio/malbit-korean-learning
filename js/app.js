@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   let language = localStorage.getItem("malbit-language") || "ko";
-  let track = "learner", questions = [], index = 0, score = 0, answered = false;
+  let track = "learner", questions = [], index = 0, score = 0, answered = false, mistakes = [];
   let xp = Number(localStorage.getItem("malbit-xp") || 0);
 
   const textIds = ["eyebrow","heroTitle","heroSubtitle","pillGame","pillTime","pillGlobal","chooseKicker","chooseTitle","chooseDesc","nativeTag","nativeTitle","nativeDesc","nativeButton","foreignTag","foreignTitle","foreignDesc","foreignButton","dailyKicker","dailyTitle","dailyDesc","xpLabel","backText","footerText"];
@@ -45,7 +45,7 @@
     return selectedIndices.map(i=>bank[i]);
   }
   function showTrack(selected){
-    track=selected; questions=dailyQuestions(track); index=0; score=0; answered=false;
+    track=selected; questions=dailyQuestions(track); index=0; score=0; answered=false; mistakes=[];
     $("quizSection").classList.remove("hidden");
     document.querySelector(".tracks").classList.add("hidden");
     document.querySelector(".welcome").classList.add("hidden");
@@ -81,7 +81,7 @@
     if(answered)return; answered=true;
     const t=window.MALBIT_I18N[language]||window.MALBIT_I18N.en;
     const item=questions[index], correct=choice===item.correct;
-    if(correct){score++;xp+=10;localStorage.setItem("malbit-xp",String(xp));localStorage.setItem("malbit-last-score",String(score));}
+    if(correct){score++;xp+=10;localStorage.setItem("malbit-xp",String(xp));localStorage.setItem("malbit-last-score",String(score));}else{mistakes.push({item,choice});}
     [...$("answerList").children].forEach((b,i)=>{
       b.disabled=true;
       if(i===item.correct)b.classList.add("correct");
@@ -98,12 +98,30 @@
     if(index<questions.length-1){index++;renderQuestion();}
     else showResult();
   }
+  function renderMistakes(){
+    const box=$("resultReview");
+    box.innerHTML="";
+    if(!mistakes.length){box.classList.add("hidden");return;}
+    box.classList.remove("hidden");
+    const labels=({ko:{title:"틀린 문제 다시 보기",mine:"내가 고른 답",answer:"정답"},en:{title:"Review your mistakes",mine:"Your answer",answer:"Correct answer"},ja:{title:"間違えた問題を復習",mine:"あなたの答え",answer:"正解"},es:{title:"Repasa tus errores",mine:"Tu respuesta",answer:"Respuesta correcta"},pt:{title:"Revise seus erros",mine:"Sua resposta",answer:"Resposta correta"}})[language] || {title:"Review your mistakes",mine:"Your answer",answer:"Correct answer"};
+    const heading=document.createElement("h3"); heading.className="review-heading"; heading.textContent=labels.title; box.appendChild(heading);
+    mistakes.forEach((entry,i)=>{
+      const item=entry.item, answers=(track==="learner" && item.aByLang && item.aByLang[language]) || item.a;
+      const card=document.createElement("article"); card.className="review-item";
+      const q=document.createElement("p"); q.className="review-question"; q.textContent=(i+1)+". "+((track==="learner" && item.qByLang && item.qByLang[language]) || item.q);
+      const mine=document.createElement("p"); mine.className="review-wrong"; mine.textContent=labels.mine+": "+answers[entry.choice];
+      const right=document.createElement("p"); right.className="review-correct"; right.textContent=labels.answer+": "+answers[item.correct];
+      card.append(q,mine,right); box.appendChild(card);
+    });
+  }
+
   function showResult(){
     const t=window.MALBIT_I18N[language]||window.MALBIT_I18N.en;
     $("questionText").classList.add("hidden");$("answerList").classList.add("hidden");
     $("feedback").classList.add("hidden");$("nextButton").classList.add("hidden");
     $("resultPanel").classList.remove("hidden");
     $("resultText").textContent=t.resultText.replace("{score}",score).replace("{total}",questions.length);
+    renderMistakes();
     if (window.MALBIT_PROGRESS_MARK_COMPLETE) window.MALBIT_PROGRESS_MARK_COMPLETE(track);
   }
   function goHome(){
