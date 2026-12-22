@@ -22,8 +22,30 @@
     $("resultTitle").textContent=t.resultTitle;
     if (window.MALBIT_PROGRESS_RENDER) window.MALBIT_PROGRESS_RENDER();
   }
+  function dailyQuestions(selected){
+    const bank=window.MALBIT_QUESTIONS[selected] || [];
+    const key="malbit-daily-quiz-v1";
+    const date=new Date();
+    const day=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+    let state={};
+    try{state=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){state={};}
+    const saved=state[selected];
+    if(saved && saved.date===day && Array.isArray(saved.selected)){
+      const restored=saved.selected.map(i=>bank[i]).filter(Boolean);
+      if(restored.length===Math.min(5,bank.length)) return restored;
+    }
+    let seen=saved && Array.isArray(saved.seen)?saved.seen.filter(i=>Number.isInteger(i)&&i>=0&&i<bank.length):[];
+    let available=bank.map((_,i)=>i).filter(i=>!seen.includes(i));
+    if(available.length<Math.min(5,bank.length)){seen=[];available=bank.map((_,i)=>i);}
+    for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
+    const selectedIndices=available.slice(0,Math.min(5,bank.length));
+    const nextSeen=[...seen,...selectedIndices];
+    state[selected]={date,selected:selectedIndices,seen:nextSeen};
+    localStorage.setItem(key,JSON.stringify(state));
+    return selectedIndices.map(i=>bank[i]);
+  }
   function showTrack(selected){
-    track=selected; questions=window.MALBIT_QUESTIONS[track]; index=0; score=0; answered=false;
+    track=selected; questions=dailyQuestions(track); index=0; score=0; answered=false;
     $("quizSection").classList.remove("hidden");
     document.querySelector(".tracks").classList.add("hidden");
     document.querySelector(".welcome").classList.add("hidden");
