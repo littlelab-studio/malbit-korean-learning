@@ -747,3 +747,7 @@ footer p{
 .review-question{margin:0 0 7px;color:var(--ink);font-weight:700;line-height:1.4;}
 .review-wrong,.review-correct{margin:4px 0!important;font-size:.92rem;line-height:1.4;}
 .review-wrong{color:#b45353!important;}.review-correct{color:#237b59!important;font-weight:700;}
+
+/* Automatic learning progress status */
+.progress-auto{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#f3f6fc;color:#52627c;font-size:.94rem;line-height:1.45;font-weight:600;}
+.progress-auto-done{background:#eaf7f1;color:#287456;}
