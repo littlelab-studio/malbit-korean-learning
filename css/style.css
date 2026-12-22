@@ -646,3 +646,96 @@ footer p{
     line-height:1.4;
   }
 }
+
+
+/* 학습 진도 체크 */
+.progress-panel{
+  max-width:1080px;
+  margin:0 auto 38px;
+  padding:22px 24px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+.progress-heading h2{
+  margin:0 0 3px;
+  font-size:21px;
+}
+.progress-heading p:last-child{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+.progress-tracks{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:17px;
+}
+.progress-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#fbfcff;
+}
+.progress-card h3{
+  margin:0 0 3px;
+  font-size:16px;
+}
+.progress-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+.progress-card small{
+  display:block;
+  margin-top:3px;
+  color:var(--blue);
+  font-size:12px;
+}
+.progress-button{
+  width:100%;
+  border:1px solid #cbd7ef;
+  border-radius:10px;
+  padding:10px 12px;
+  background:#edf3ff;
+  color:var(--navy);
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+.progress-button.progress-done,
+.progress-button:disabled{
+  border-color:#cde8da;
+  background:#eff8f3;
+  color:#28724f;
+  cursor:default;
+}
+.progress-message{
+  margin:13px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+@media(max-width:760px){
+  .progress-panel{
+    margin:0 14px 26px;
+    padding:16px;
+  }
+  .progress-heading h2{font-size:19px}
+  .progress-tracks{
+    grid-template-columns:1fr;
+    gap:9px;
+    margin-top:13px;
+  }
+  .progress-card{
+    padding:14px;
+    gap:10px;
+  }
+}
