@@ -80,6 +80,7 @@
     $("feedback").classList.add("hidden");$("nextButton").classList.add("hidden");
     $("resultPanel").classList.remove("hidden");
     $("resultText").textContent=t.resultText.replace("{score}",score).replace("{total}",questions.length);
+    if (window.MALBIT_PROGRESS_MARK_COMPLETE) window.MALBIT_PROGRESS_MARK_COMPLETE(track);
   }
   function goHome(){
     $("quizSection").classList.add("hidden");
