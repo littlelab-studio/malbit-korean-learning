@@ -109,6 +109,18 @@
     progress = read();
     render();
   });
+  function markComplete(track) {
+    if (track !== "native" && track !== "learner") return;
+    const date = today();
+    if (!progress[track].includes(date)) {
+      progress[track].push(date);
+      progress[track].sort();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+    render();
+  }
+
+  window.MALBIT_PROGRESS_MARK_COMPLETE = markComplete;
   window.MALBIT_PROGRESS_RENDER = render;
   render();
 })();
