@@ -740,10 +740,10 @@ footer p{
   }
 }
 
-/* Result screen: missed-question review */
-.result-review{margin:24px 0 18px;text-align:left;}
-.review-heading{margin:0 0 12px;color:var(--ink);font-size:1.08rem;}
-.review-item{padding:15px;margin:10px 0;border:1px solid var(--line, #e5e7eb);border-radius:16px;background:#f8fafc;}
-.review-question{margin:0 0 12px;color:var(--ink);font-weight:700;line-height:1.55;}
-.review-wrong,.review-correct{margin:6px 0!important;font-size:.94rem;line-height:1.5;}
+/* Result screen: compact missed-question review spacing */
+.result-review{margin:14px 0 10px;text-align:left;}
+.review-heading{margin:0 0 8px;color:var(--ink);font-size:1.04rem;}
+.review-item{padding:10px 12px;margin:7px 0;border:1px solid var(--line, #e5e7eb);border-radius:14px;background:#f8fafc;}
+.review-question{margin:0 0 7px;color:var(--ink);font-weight:700;line-height:1.4;}
+.review-wrong,.review-correct{margin:4px 0!important;font-size:.92rem;line-height:1.4;}
 .review-wrong{color:#b45353!important;}.review-correct{color:#237b59!important;font-weight:700;}
