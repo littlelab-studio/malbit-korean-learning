@@ -111,13 +111,13 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
    ["native","learner"].forEach(track=>data[track].forEach((q,i)=>{
     const bank=bankFor(track,i),label=bank.label+" · "+(track==="native"?"우리말":"외국인 한국어")+" "+(i+1)+"번";
     try{validateQuestion(q,track);}catch(e){issues.push({label,message:e.message});}
-    const prompts=track==="native"?[["기본",q&&q.q]]:langKeys.map(l=>[l,q&&q.qByLang&&q.qByLang[l]]);
-    prompts.forEach(([lang,prompt])=>{
-     if(typeof prompt!=="string"||!prompt.trim())return;
-     const key=prompt.trim().toLowerCase().replace(/\\s+/g," ");
-     if(seen[track].has(key))issues.push({label,message:"중복 질문 가능성 ("+lang+" / "+seen[track].get(key)+")"});
+    const prompt=track==="native"?(q&&q.q):(q&&q.qByLang&&q.qByLang.en);
+    const answers=track==="native"?(q&&q.a):(q&&q.aByLang&&q.aByLang.en);
+    if(typeof prompt==="string"&&Array.isArray(answers)){
+     const key=(prompt.trim()+" | "+answers.map(x=>String(x).trim()).join(" | ")).toLowerCase().replace(/\\s+/g," ");
+     if(seen[track].has(key))issues.push({label,message:"질문과 보기 구성이 동일한 중복 문항 가능성 ("+seen[track].get(key)+")"});
      else seen[track].set(key,label);
-    });
+    }
     if(q&&(!q.topic||!String(q.topic).trim()))issues.push({label,message:"topic 분류가 비어 있습니다."});
     if(q&&(!Number.isFinite(Number(q.level))||Number(q.level)<1))issues.push({label,message:"level 값이 없거나 올바르지 않습니다."});
    }));
