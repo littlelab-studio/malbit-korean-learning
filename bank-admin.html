@@ -46,73 +46,58 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
 </section>
 </main>
 <script>
-window.MALBIT_QUESTIONS={native:[],learner:[]};
-</script>
-<script src="js/questions.js"></script>
-<script src="js/questions-extra.js"></script>
-<script src="js/questions-bank-01.js"></script>
-<script src="js/questions-bank-02.js"></script>
-<script src="js/questions-bank-03.js"></script>
-<script src="js/questions-bank-04.js"></script>
-<script src="js/questions-bank-05.js"></script>
-<script src="js/questions-bank-06.js"></script>
-<script src="js/questions-bank-07.js"></script>
-<script src="js/questions-bank-08.js"></script>
-<script src="js/questions-bank-09.js"></script>
-<script src="js/questions-bank-10.js"></script>
-<script src="js/questions-bank-11.js"></script>
-<script src="js/questions-bank-12.js"></script>
-<script src="js/questions-bank-13.js"></script>
-<script src="js/questions-bank-14.js"></script>
-<script src="js/questions-bank-15.js"></script>
-<script src="js/questions-bank-16.js"></script>
-<script src="js/questions-bank-17.js"></script>
-<script src="js/questions-bank-18.js"></script>
-<script>
-(()=>{
- const data=window.MALBIT_QUESTIONS;
- const baseNative=20,baseLearner=20;
- const banks=[{id:"base",label:"기본 문제",n:baseNative,l:baseLearner}];
- for(let i=1;i<=18;i++) banks.push({id:String(i),label:String(i).padStart(2,"0")+"차 문제은행",n:10,l:10});
+(async()=>{
  const $=id=>document.getElementById(id);
- const langNames={ko:"한국어",en:"English",ja:"日本語",es:"Español",pt:"Português"};
- const bankSelect=$("bank");
- banks.forEach(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=b.label;bankSelect.appendChild(o)});
- $("total").textContent=data.native.length+data.learner.length;
- $("nativeTotal").textContent=data.native.length;$("learnerTotal").textContent=data.learner.length;
- let visible=[];
- function field(q,key,lang){if(key==="q")return q.qByLang?(q.qByLang[lang]||q.qByLang.en||""):q.q||"";if(key==="a")return q.aByLang?(q.aByLang[lang]||q.aByLang.en||[]):q.a||[];if(key==="why")return q.whyByLang?(q.whyByLang[lang]||q.whyByLang.en||""):q.why||""}
- function render(){
-  const track=$("track").value,bank=$("bank").value,lang=$("language").value,term=$("search").value.trim().toLowerCase();
-  visible=[];
-  ["native","learner"].filter(t=>track==="all"||track===t).forEach(t=>data[t].forEach((q,i)=>{
-   const bankId=i< (t==="native"?baseNative:baseLearner)?"base":String(Math.floor((i-(t==="native"?baseNative:baseLearner))/10)+1);
-   if(bank!=="all"&&bank!==bankId)return;
-   const item={track:t,bankId,index:i+1,q,question:field(q,"q",lang),answers:field(q,"a",lang),why:field(q,"why",lang)};
-   const hay=[item.question,...item.answers,item.why].join(" ").toLowerCase();
-   if(term&&!hay.includes(term))return;visible.push(item);
-  }));
-  $("resultCount").textContent="검색 결과 "+visible.length+"문항";
-  const cards=$("cards");cards.replaceChildren();
-  if(!visible.length){cards.innerHTML='<div class="empty">조건에 맞는 문제가 없습니다.</div>';return}
-  visible.forEach((item,n)=>{
-   const article=document.createElement("article");article.className="question";
-   const meta=document.createElement("div");meta.className="meta";
-   meta.textContent=(item.track==="native"?"우리말":"외국인 한국어")+" · "+banks.find(b=>b.id===item.bankId).label+" · 전체 "+(item.index)+"번";
-   const h=document.createElement("h3");h.textContent=(n+1)+". "+item.question;
-   const answers=document.createElement("div");answers.className="answers";
-   item.answers.forEach((a,i)=>{const el=document.createElement("div");el.className="answer"+(i===item.q.correct?" correct":"");el.textContent=(i===item.q.correct?"정답 · ":"보기 "+(i+1)+" · ")+a;answers.appendChild(el)});
-   const why=document.createElement("div");why.className="why";why.textContent="해설: "+item.why;
-   article.append(meta,h,answers,why);cards.appendChild(article);
+ const banks=[];
+ const sources=["js/questions.js","js/questions-extra.js",...Array.from({length:18},(_,i)=>"js/questions-bank-"+String(i+1).padStart(2,"0")+".js")];
+ function load(src){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=()=>resolve();s.onerror=()=>reject(new Error(src+" 로드 실패"));document.body.appendChild(s);});}
+ try{
+  for(let i=0;i<sources.length;i++){
+   await load(sources[i]);
+   if(i===1){
+    banks.push({id:"base",label:"기본 문제",nativeStart:0,learnerStart:0,nativeCount:window.MALBIT_QUESTIONS.native.length,learnerCount:window.MALBIT_QUESTIONS.learner.length});
+   }else if(i>=2){
+    const d=window.MALBIT_QUESTIONS,prev=banks[banks.length-1];
+    banks.push({id:String(i-1),label:String(i-1).padStart(2,"0")+"차 문제은행",nativeStart:prev.nativeStart+prev.nativeCount,learnerStart:prev.learnerStart+prev.learnerCount,nativeCount:d.native.length-(prev.nativeStart+prev.nativeCount),learnerCount:d.learner.length-(prev.learnerStart+prev.learnerCount)});
+   }
+  }
+  const data=window.MALBIT_QUESTIONS;
+  $("total").textContent=data.native.length+data.learner.length;
+  $("nativeTotal").textContent=data.native.length;$("learnerTotal").textContent=data.learner.length;
+  const bankSelect=$("bank");
+  banks.forEach(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=b.label+" ("+b.nativeCount+" / "+b.learnerCount+")";bankSelect.appendChild(o)});
+  let visible=[];
+  function field(q,key,lang){if(key==="q")return q.qByLang?(q.qByLang[lang]||q.qByLang.en||""):q.q||"";if(key==="a")return q.aByLang?(q.aByLang[lang]||q.aByLang.en||[]):q.a||[];return q.whyByLang?(q.whyByLang[lang]||q.whyByLang.en||""):q.why||"";}
+  function bankFor(track,index){const b=banks.find(x=>index>= (track==="native"?x.nativeStart:x.learnerStart)&&index< (track==="native"?x.nativeStart+x.nativeCount:x.learnerStart+x.learnerCount));return b||banks[0];}
+  function render(){
+   const track=$("track").value,bank=$("bank").value,lang=$("language").value,term=$("search").value.trim().toLowerCase();
+   visible=[];
+   ["native","learner"].filter(t=>track==="all"||track===t).forEach(t=>data[t].forEach((q,i)=>{
+    const b=bankFor(t,i);if(bank!=="all"&&bank!==b.id)return;
+    const item={track:t,bankId:b.id,bankLabel:b.label,index:i+1,q,question:field(q,"q",lang),answers:field(q,"a",lang),why:field(q,"why",lang)};
+    const hay=[item.question,...item.answers,item.why].join(" ").toLowerCase();if(term&&!hay.includes(term))return;visible.push(item);
+   }));
+   $("resultCount").textContent="검색 결과 "+visible.length+"문항";
+   const cards=$("cards");cards.replaceChildren();
+   if(!visible.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="조건에 맞는 문제가 없습니다.";cards.appendChild(empty);return;}
+   visible.forEach((item,n)=>{
+    const article=document.createElement("article");article.className="question";
+    const meta=document.createElement("div");meta.className="meta";meta.textContent=(item.track==="native"?"우리말":"외국인 한국어")+" · "+item.bankLabel+" · 전체 "+item.index+"번";
+    const h=document.createElement("h3");h.textContent=(n+1)+". "+item.question;
+    const answers=document.createElement("div");answers.className="answers";
+    item.answers.forEach((a,i)=>{const el=document.createElement("div");el.className="answer"+(i===item.q.correct?" correct":"");el.textContent=(i===item.q.correct?"정답 · ":"보기 "+(i+1)+" · ")+a;answers.appendChild(el);});
+    const why=document.createElement("div");why.className="why";why.textContent="해설: "+item.why;
+    article.append(meta,h,answers,why);cards.appendChild(article);
+   });
+  }
+  ["search","track","bank","language"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+  $("export").addEventListener("click",()=>{
+   const out=visible.map(x=>({track:x.track,bank:x.bankLabel,question:x.question,answers:x.answers,correct:x.q.correct,explanation:x.why,topic:x.q.topic||"",level:x.q.level||""}));
+   const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download="malbit-question-bank-export.json";a.click();URL.revokeObjectURL(url);
   });
- }
- ["search","track","bank","language"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
- $("export").addEventListener("click",()=>{
-  const out=visible.map(x=>({track:x.track,bank:x.bankId,question:x.question,answers:x.answers,correct:x.q.correct,explanation:x.why,topic:x.q.topic||"",level:x.q.level||""}));
-  const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="malbit-question-bank-export.json";a.click();URL.revokeObjectURL(url);
- });
- render();
+  render();
+ }catch(error){$("cards").textContent="문제은행을 불러오지 못했습니다: "+error.message;}
 })();
 </script>
 </body></html>
