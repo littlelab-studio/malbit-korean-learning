@@ -15,7 +15,7 @@
     {q:"‘-느라고’가 자연스럽게 쓰인 문장은?",a:["전화하느라고 버스를 놓쳤어요.","전화하느라고 버스를 놓칠 거예요."],correct:0,why:"‘-느라고’는 어떤 일을 하느라 다른 일이 일어난 이유를 나타냅니다. 앞뒤 시제와 의미가 자연스럽게 연결되어야 합니다.",topic:"문법",level:2},
     {q:"다음 중 의미가 분명한 문장은?",a:["필요한 서류를 빠짐없이 제출해 주세요.","필요한 서류를 빠짐없이 하나도 빼고 제출해 주세요."],correct:0,why:"‘빠짐없이’는 하나도 빠뜨리지 않는다는 뜻이므로 1번이 간결하고 자연스럽습니다.",topic:"문장 표현",level:1},
     {q:"‘오랜’이 올바르게 쓰인 문장은?",a:["오랜 기다림 끝에 기차가 도착했다.","오랫 기다림 끝에 기차가 도착했다."],correct:0,why:"‘오랜’은 ‘오래다’의 관형사형으로, 시간이 긴 상태를 나타냅니다.",topic:"맞춤법",level:2},
-    {q:"다음 중 올바른 문장 부호 사용은?",a:["그 소식 정말 반가워!","그 소식 정말 반가워?"],correct:0,why:"기쁨이나 감탄을 나타내는 문장에는 느낌표를 쓸 수 있습니다.",topic:"문장 부호",level:1}
+    {q:"반가운 소식을 듣고 기쁨을 감탄으로 표현한 문장은?",a:["그 소식 정말 반가워!","그 소식 정말 반가워?"],correct:0,why:"기쁨이나 감탄을 나타내는 문장에는 느낌표를 쓸 수 있습니다.",topic:"문장 부호",level:1}
   ];
   const learner = [
     {q:"빈칸에 알맞은 조사를 고르세요. 저는 매일 아침 공원___ 운동해요.",a:["에서","에","에게"],correct:0,why:"운동하는 동작이 이루어지는 장소이므로 ‘에서’를 씁니다.",topic:"조사",level:1,qByLang:{en:"Choose the particle: 저는 매일 아침 공원___ 운동해요. (I exercise in the park every morning.)",ja:"正しい助詞を選びましょう：저는 매일 아침 공원___ 운동해요。（毎朝公園で運動します。）",es:"Elige la partícula: 저는 매일 아침 공원___ 운동해요. (Hago ejercicio en el parque cada mañana).",pt:"Escolha a partícula: 저는 매일 아침 공원___ 운동해요. (Faço exercícios no parque todas as manhãs.)"},aByLang:{en:["에서 (place of action)","에 (destination/time)","에게 (to a person)"],ja:["에서（動作の場所）","에（到着点／時間）","에게（人に）"],es:["에서 (lugar de la acción)","에 (destino/tiempo)","에게 (a una persona)"],pt:["에서 (local da ação)","에 (destino/tempo)","에게 (para uma pessoa)"]},whyByLang:{en:"에서 marks where the exercise takes place.",ja:"에서は運動をする場所を示します。",es:"에서 indica el lugar donde se hace ejercicio.",pt:"에서 indica o local onde o exercício acontece."}},
