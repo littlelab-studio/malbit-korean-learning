@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203b78">
+<title>MALBIT Question Bank Manager</title>
+<style>
+:root{--navy:#203b78;--blue:#3157a4;--ink:#1d2940;--muted:#6d7890;--line:#e4e9f2;--bg:#f5f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,'Noto Sans KR',sans-serif;line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--navy);font-size:20px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:1px}
+a{color:var(--blue)}main{max-width:1100px;margin:28px auto;padding:0 18px}
+h1{font-size:27px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px}
+.notice{background:#fff8e8;border:1px solid #f0dfb5;border-radius:12px;padding:13px 16px;font-size:13px;margin:18px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.panel,.question{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
+.stat strong{font-size:28px;color:var(--navy);display:block}.stat span{font-size:13px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:16px 0}
+input,select,button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);min-width:0}
+button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700}button.secondary{background:#eef2fb;color:var(--navy)}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+#cards{display:grid;gap:12px}.question h3{font-size:16px;margin:8px 0 12px}.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.answers{display:grid;gap:6px;margin:8px 0}.answer{padding:8px 10px;border-radius:8px;background:#f5f7fb;font-size:14px}.answer.correct{background:#eaf7f2;border:1px solid #c8e8da}.why{font-size:13px;color:#47536a;margin-top:10px}
+.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border-radius:12px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="brand">말빛 MALBIT<small>QUESTION BANK MANAGER</small></div><a href="./">학습 사이트로 돌아가기 ↗</a></header>
+<main>
+<h1>문제은행 관리</h1><p class="sub">차수별 문제 수와 문항 내용을 검색하고 확인하는 관리 화면입니다.</p>
+<div class="notice">현재 버전은 <b>조회 전용</b>입니다. 문제를 수정하거나 삭제하는 기능은 없으며, 실제 문제 데이터는 GitHub의 js 폴더에 보관됩니다. GitHub Pages에는 로그인 보호가 없으므로 비공개 관리자 자료를 입력하지 마세요.</div>
+<section class="stats">
+ <div class="stat"><strong id="total">불러오는 중</strong><span>전체 문제</span></div>
+ <div class="stat"><strong id="nativeTotal">-</strong><span>우리말 문제</span></div>
+ <div class="stat"><strong id="learnerTotal">-</strong><span>외국인 학습 문제</span></div>
+</section>
+<section class="panel">
+ <div class="filters">
+  <input id="search" type="search" placeholder="문제·보기·해설 검색">
+  <select id="track"><option value="all">전체 과정</option><option value="native">우리말</option><option value="learner">외국인 한국어</option></select>
+  <select id="bank"><option value="all">전체 문제은행</option></select>
+  <select id="language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt">Português</option></select>
+ </div>
+ <div class="results-head"><b id="resultCount">문항 목록</b><button class="secondary" id="export">현재 결과 JSON 내보내기</button></div>
+ <div id="cards"><div class="empty">문제은행을 불러오고 있습니다.</div></div>
+</section>
+</main>
+<script>
+window.MALBIT_QUESTIONS={native:[],learner:[]};
+</script>
+<script src="js/questions.js"></script>
+<script src="js/questions-extra.js"></script>
+<script src="js/questions-bank-01.js"></script>
+<script src="js/questions-bank-02.js"></script>
+<script src="js/questions-bank-03.js"></script>
+<script src="js/questions-bank-04.js"></script>
+<script src="js/questions-bank-05.js"></script>
+<script src="js/questions-bank-06.js"></script>
+<script src="js/questions-bank-07.js"></script>
+<script src="js/questions-bank-08.js"></script>
+<script src="js/questions-bank-09.js"></script>
+<script src="js/questions-bank-10.js"></script>
+<script src="js/questions-bank-11.js"></script>
+<script src="js/questions-bank-12.js"></script>
+<script src="js/questions-bank-13.js"></script>
+<script src="js/questions-bank-14.js"></script>
+<script src="js/questions-bank-15.js"></script>
+<script src="js/questions-bank-16.js"></script>
+<script src="js/questions-bank-17.js"></script>
+<script src="js/questions-bank-18.js"></script>
+<script>
+(()=>{
+ const data=window.MALBIT_QUESTIONS;
+ const baseNative=20,baseLearner=20;
+ const banks=[{id:"base",label:"기본 문제",n:baseNative,l:baseLearner}];
+ for(let i=1;i<=18;i++) banks.push({id:String(i),label:String(i).padStart(2,"0")+"차 문제은행",n:10,l:10});
+ const $=id=>document.getElementById(id);
+ const langNames={ko:"한국어",en:"English",ja:"日本語",es:"Español",pt:"Português"};
+ const bankSelect=$("bank");
+ banks.forEach(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=b.label;bankSelect.appendChild(o)});
+ $("total").textContent=data.native.length+data.learner.length;
+ $("nativeTotal").textContent=data.native.length;$("learnerTotal").textContent=data.learner.length;
+ let visible=[];
+ function field(q,key,lang){if(key==="q")return q.qByLang?(q.qByLang[lang]||q.qByLang.en||""):q.q||"";if(key==="a")return q.aByLang?(q.aByLang[lang]||q.aByLang.en||[]):q.a||[];if(key==="why")return q.whyByLang?(q.whyByLang[lang]||q.whyByLang.en||""):q.why||""}
+ function render(){
+  const track=$("track").value,bank=$("bank").value,lang=$("language").value,term=$("search").value.trim().toLowerCase();
+  visible=[];
+  ["native","learner"].filter(t=>track==="all"||track===t).forEach(t=>data[t].forEach((q,i)=>{
+   const bankId=i< (t==="native"?baseNative:baseLearner)?"base":String(Math.floor((i-(t==="native"?baseNative:baseLearner))/10)+1);
+   if(bank!=="all"&&bank!==bankId)return;
+   const item={track:t,bankId,index:i+1,q,question:field(q,"q",lang),answers:field(q,"a",lang),why:field(q,"why",lang)};
+   const hay=[item.question,...item.answers,item.why].join(" ").toLowerCase();
+   if(term&&!hay.includes(term))return;visible.push(item);
+  }));
+  $("resultCount").textContent="검색 결과 "+visible.length+"문항";
+  const cards=$("cards");cards.replaceChildren();
+  if(!visible.length){cards.innerHTML='<div class="empty">조건에 맞는 문제가 없습니다.</div>';return}
+  visible.forEach((item,n)=>{
+   const article=document.createElement("article");article.className="question";
+   const meta=document.createElement("div");meta.className="meta";
+   meta.textContent=(item.track==="native"?"우리말":"외국인 한국어")+" · "+banks.find(b=>b.id===item.bankId).label+" · 전체 "+(item.index)+"번";
+   const h=document.createElement("h3");h.textContent=(n+1)+". "+item.question;
+   const answers=document.createElement("div");answers.className="answers";
+   item.answers.forEach((a,i)=>{const el=document.createElement("div");el.className="answer"+(i===item.q.correct?" correct":"");el.textContent=(i===item.q.correct?"정답 · ":"보기 "+(i+1)+" · ")+a;answers.appendChild(el)});
+   const why=document.createElement("div");why.className="why";why.textContent="해설: "+item.why;
+   article.append(meta,h,answers,why);cards.appendChild(article);
+  });
+ }
+ ["search","track","bank","language"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+ $("export").addEventListener("click",()=>{
+  const out=visible.map(x=>({track:x.track,bank:x.bankId,question:x.question,answers:x.answers,correct:x.q.correct,explanation:x.why,topic:x.q.topic||"",level:x.q.level||""}));
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="malbit-question-bank-export.json";a.click();URL.revokeObjectURL(url);
+ });
+ render();
+})();
+</script>
+</body></html>
