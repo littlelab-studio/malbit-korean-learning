@@ -9,7 +9,7 @@ window.MALBIT_QUESTIONS = {
     {q:"다음 중 올바른 맞춤법은 무엇일까요?",a:["금새 도착했어.","금세 도착했어."],correct:1,why:"‘지금 바로’라는 뜻은 ‘금세’로 씁니다."},
     {q:"‘책을 읽고 느낌을 적은 글’을 뜻하는 말은 무엇일까요?",a:["독후감","일기"],correct:0,why:"책을 읽은 뒤 내용과 느낌을 적은 글은 ‘독후감’입니다."},
     {q:"다음 중 맞춤법이 올바른 문장은 무엇일까요?",a:["약속을 잊어버렸어.","약속을 잊어먹엇어."],correct:0,why:"‘잊어버렸어’와 ‘잊어먹었어’는 모두 쓸 수 있는 표현이지만, ‘잊어먹엇어’는 ‘잊어먹었어’의 맞춤법에 맞지 않는 표기입니다."},
-    {q:"다음 중 올바른 띄어쓰기는 무엇일까요?",a:["한 번 더 해 볼게.","한번 더 해볼게."],correct:0,why:"횟수를 뜻하는 ‘한 번’은 띄어 씁니다. ‘해 보다’도 보조 용언 구성으로 띄어 쓸 수 있습니다."}
+    {q:"다음 중 올바른 띄어쓰기는 무엇일까요?",a:["한 번 더 해 볼게.","한 번더 해 볼게."],correct:0,why:"횟수를 뜻하는 ‘한 번’은 띄어 씁니다. ‘해 보다’도 보조 용언 구성으로 띄어 쓸 수 있습니다."}
   ],
   learner: [
     {q:"‘안녕하세요’는 보통 언제 사용하는 인사일까요?",a:["처음 만나거나 인사할 때","잠잘 때만","음식을 주문할 때만"],correct:0,why:"‘안녕하세요’는 일상에서 널리 쓰는 공손한 인사말입니다.",qByLang:{"en":"When do you usually say “안녕하세요” (hello)?","ja":"「안녕하세요」（こんにちは）は、通常いつ使いますか？","es":"¿Cuándo se suele decir «안녕하세요» (hola)?","pt":"Quando normalmente se diz “안녕하세요” (olá)?"},aByLang:{"en":["When meeting someone or greeting them","Only when going to sleep","Only when ordering food"],"ja":["初めて会った人や、あいさつをするとき","寝るときだけ","食べ物を注文するときだけ"],"es":["Al conocer a alguien o saludar","Solo al irse a dormir","Solo al pedir comida"],"pt":["Ao conhecer alguém ou cumprimentar","Somente na hora de dormir","Somente ao pedir comida"]},whyByLang:{"en":"“안녕하세요” is a polite greeting commonly used in everyday situations.","ja":"「안녕하세요」は、日常で広く使われる丁寧なあいさつです。","es":"«안녕하세요» es un saludo cortés que se usa habitualmente en la vida diaria.","pt":"“안녕하세요” é uma saudação educada muito usada no dia a dia."}},
