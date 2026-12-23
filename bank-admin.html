@@ -134,6 +134,7 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
    $("questionJson").value=JSON.stringify(q,null,2);$("editorMessage").textContent="";
    $("editorPanel").style.display="block";$("editorPanel").scrollIntoView({behavior:"smooth",block:"start"});
   }
+  $("qualityCheck").addEventListener("click",runQualityAudit);
   $("addQuestion").addEventListener("click",()=>{const track=$("track").value==="all"?"native":$("track").value;openEditor(track,null);});
   $("saveQuestion").addEventListener("click",()=>{
    try{
