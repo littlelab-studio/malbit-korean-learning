@@ -28,7 +28,7 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
 <header><div class="brand">말빛 MALBIT<small>QUESTION BANK MANAGER</small></div><a href="./">학습 사이트로 돌아가기 ↗</a></header>
 <main>
 <h1>문제은행 관리</h1><p class="sub">차수별 문제 수와 문항 내용을 검색하고 확인하는 관리 화면입니다.</p>
-<div class="notice">현재 버전은 <b>조회 전용</b>입니다. 문제를 수정하거나 삭제하는 기능은 없으며, 실제 문제 데이터는 GitHub의 js 폴더에 보관됩니다. GitHub Pages에는 로그인 보호가 없으므로 비공개 관리자 자료를 입력하지 마세요.</div>
+<div class="notice">이 페이지의 추가·수정·삭제는 현재 브라우저 안에서만 임시 반영됩니다. 실제 학습 사이트와 GitHub 파일은 바뀌지 않습니다. 검토한 뒤 JSON으로 내보내고 별도 배포해야 합니다. GitHub Pages에는 로그인 보호가 없으므로 비밀 정보나 인증키를 입력하지 마세요.</div>
 <section class="stats">
  <div class="stat"><strong id="total">불러오는 중</strong><span>전체 문제</span></div>
  <div class="stat"><strong id="nativeTotal">-</strong><span>우리말 문제</span></div>
@@ -41,7 +41,8 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
   <select id="bank"><option value="all">전체 문제은행</option></select>
   <select id="language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt">Português</option></select>
  </div>
- <div class="results-head"><b id="resultCount">문항 목록</b><button class="secondary" id="export">현재 결과 JSON 내보내기</button></div>
+ <div class="results-head"><b id="resultCount">문항 목록</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="addQuestion">새 문제 추가</button><button class="secondary" id="export">전체 문제은행 초안 내보내기</button></div></div>
+ <section id="editorPanel" class="question" style="display:none;margin-bottom:14px"><h2 id="editorTitle" style="font-size:18px;margin:0 0 8px">문항 편집</h2><p style="font-size:13px;color:#6d7890">문항 하나의 JSON을 수정합니다. learner 문항은 qByLang, aByLang, whyByLang에 ko가 아닌 en·ja·es·pt 항목을 모두 입력해야 합니다.</p><textarea id="questionJson" rows="16" style="width:100%;font-family:monospace;font-size:13px;white-space:pre;overflow:auto"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="saveQuestion">임시 저장</button><button class="secondary" id="cancelEdit">취소</button></div><p id="editorMessage" style="font-size:13px"></p></section>
  <div id="cards"><div class="empty">문제은행을 불러오고 있습니다.</div></div>
 </section>
 </main>
@@ -49,7 +50,7 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
 (async()=>{
  const $=id=>document.getElementById(id);
  const banks=[];
- const sources=["js/questions.js","js/questions-extra.js",...Array.from({length:18},(_,i)=>"js/questions-bank-"+String(i+1).padStart(2,"0")+".js")];
+ const sources=["js/questions.js","js/questions-extra.js",...Array.from({length:19},(_,i)=>"js/questions-bank-"+String(i+1).padStart(2,"0")+".js")];
  function load(src){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=()=>resolve();s.onerror=()=>reject(new Error(src+" 로드 실패"));document.body.appendChild(s);});}
  try{
   for(let i=0;i<sources.length;i++){
@@ -66,7 +67,19 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
   $("nativeTotal").textContent=data.native.length;$("learnerTotal").textContent=data.learner.length;
   const bankSelect=$("bank");
   banks.forEach(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=b.label+" ("+b.nativeCount+" / "+b.learnerCount+")";bankSelect.appendChild(o)});
-  let visible=[];
+  let visible=[],editing=null;
+  const langKeys=["en","ja","es","pt"];
+  function validateQuestion(q,track){
+   if(!q||typeof q!=="object"||!Number.isInteger(q.correct)||q.correct<0)throw new Error("문항 객체와 correct 정답 번호를 확인해 주세요.");
+   if(track==="native"){
+    if(typeof q.q!=="string"||!q.q.trim()||!Array.isArray(q.a)||q.a.length<2||q.a.some(x=>typeof x!=="string"||!x.trim())||typeof q.why!=="string"||!q.why.trim())throw new Error("우리말 문항은 q, 보기 2개 이상인 a 배열, why가 필요합니다.");
+   }else{
+    ["qByLang","aByLang","whyByLang"].forEach(k=>{if(!q[k]||typeof q[k]!=="object")throw new Error(k+" 객체가 필요합니다.");langKeys.forEach(l=>{if(!(l in q[k]))throw new Error(k+"에 "+l+" 번역이 없습니다.");});});
+    langKeys.forEach(l=>{if(typeof q.qByLang[l]!=="string"||!q.qByLang[l].trim()||!Array.isArray(q.aByLang[l])||q.aByLang[l].length<2||q.aByLang[l].some(x=>typeof x!=="string"||!x.trim())||typeof q.whyByLang[l]!=="string"||!q.whyByLang[l].trim())throw new Error(l+" 번역의 질문·보기·해설을 확인해 주세요.");});
+   }
+   const answerCount=track==="native"?q.a.length:q.aByLang.en.length;
+   if(q.correct>=answerCount)throw new Error("correct 번호가 보기 개수를 벗어났습니다.");
+  }
   function field(q,key,lang){if(key==="q")return q.qByLang?(q.qByLang[lang]||q.qByLang.en||""):q.q||"";if(key==="a")return q.aByLang?(q.aByLang[lang]||q.aByLang.en||[]):q.a||[];return q.whyByLang?(q.whyByLang[lang]||q.whyByLang.en||""):q.why||"";}
   function bankFor(track,index){const b=banks.find(x=>index>= (track==="native"?x.nativeStart:x.learnerStart)&&index< (track==="native"?x.nativeStart+x.nativeCount:x.learnerStart+x.learnerCount));return b||banks[0];}
   function render(){
@@ -87,16 +100,35 @@ button{background:var(--navy);color:#fff;border:0;cursor:pointer;font-weight:700
     const answers=document.createElement("div");answers.className="answers";
     item.answers.forEach((a,i)=>{const el=document.createElement("div");el.className="answer"+(i===item.q.correct?" correct":"");el.textContent=(i===item.q.correct?"정답 · ":"보기 "+(i+1)+" · ")+a;answers.appendChild(el);});
     const why=document.createElement("div");why.className="why";why.textContent="해설: "+item.why;
-    article.append(meta,h,answers,why);cards.appendChild(article);
+    const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;margin-top:12px";
+    const edit=document.createElement("button");edit.className="secondary";edit.textContent="문항 JSON 편집";edit.addEventListener("click",()=>openEditor(item.track,item.index-1));
+    const del=document.createElement("button");del.className="secondary";del.textContent="임시 삭제";del.addEventListener("click",()=>{if(confirm("이 문항을 이 브라우저의 임시 초안에서 삭제할까요? 실제 사이트 파일은 바뀌지 않습니다.")){data[item.track].splice(item.index-1,1);render();updateStats();}});
+    actions.append(edit,del);article.append(meta,h,answers,why,actions);cards.appendChild(article);
    });
   }
+  function updateStats(){$("total").textContent=data.native.length+data.learner.length;$("nativeTotal").textContent=data.native.length;$("learnerTotal").textContent=data.learner.length;}
+  function openEditor(track,index){
+   editing={track,index};const q=index===null?(track==="native"?{q:"",a:["",""],correct:0,why:"",topic:"어휘",level:1}:{qByLang:{en:"",ja:"",es:"",pt:""},aByLang:{en:["",""],ja:["",""],es:["",""],pt:["",""]},correct:0,whyByLang:{en:"",ja:"",es:"",pt:""},topic:"문법",level:1}):data[track][index];
+   $("editorTitle").textContent=(index===null?"새 문제 추가":"문항 수정")+" · "+(track==="native"?"우리말":"외국인 한국어");
+   $("questionJson").value=JSON.stringify(q,null,2);$("editorMessage").textContent="";
+   $("editorPanel").style.display="block";$("editorPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("addQuestion").addEventListener("click",()=>{const track=$("track").value==="all"?"native":$("track").value;openEditor(track,null);});
+  $("saveQuestion").addEventListener("click",()=>{
+   try{
+    const q=JSON.parse($("questionJson").value);validateQuestion(q,editing.track);
+    if(editing.index===null)data[editing.track].push(q);else data[editing.track][editing.index]=q;
+    $("editorPanel").style.display="none";updateStats();render();
+   }catch(e){$("editorMessage").textContent="저장할 수 없습니다: "+e.message;}
+  });
+  $("cancelEdit").addEventListener("click",()=>{$("editorPanel").style.display="none";editing=null;});
   ["search","track","bank","language"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
   $("export").addEventListener("click",()=>{
-   const out=visible.map(x=>({track:x.track,bank:x.bankLabel,question:x.question,answers:x.answers,correct:x.q.correct,explanation:x.why,topic:x.q.topic||"",level:x.q.level||""}));
+   const out={format:"MALBIT_QUESTION_BANK_DRAFT_V1",warning:"Draft only. Review and commit to source files before publishing.",exportedAt:new Date().toISOString(),native:data.native,learner:data.learner};
    const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-   a.href=url;a.download="malbit-question-bank-export.json";a.click();URL.revokeObjectURL(url);
+   a.href=url;a.download="malbit-question-bank-full-draft.json";a.click();URL.revokeObjectURL(url);
   });
-  render();
+  $("total").textContent=data.native.length+data.learner.length;render();
  }catch(error){$("cards").textContent="문제은행을 불러오지 못했습니다: "+error.message;}
 })();
 </script>
